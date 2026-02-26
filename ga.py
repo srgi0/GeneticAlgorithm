@@ -1,6 +1,3 @@
-import numpy as np
-import numpy.typing as npt
-
 import random
 
 class Gene:
@@ -17,6 +14,7 @@ class Individual:
         self.genes = genes
         self.score = 0
         self.n_genes = len(genes)
+        self.relative_score = 0
 
     def print(self):
         print(f"Genes:")
@@ -28,24 +26,11 @@ class Individual:
 class Population:
     def __init__(self, individuals: list[Individual]):
         self.individuals = individuals
-
+             
 class Generation:
     def __init__(self, population: Population):
-        self.population = population
+        self.population = population 
         
-
-class CrossOver:
-    def single_point(parents: tuple[Individual, Individual]) -> tuple[Individual, Individual]:
-        n_genes = parents[0].n_genes
-        print(n_genes)
-        point = random.randint(1, n_genes - 1)
-        print(point)
-
-        child_1 = Individual(parents[0].genes[0:point] + parents[1].genes[point:n_genes])
-        child_2 = Individual(parents[1].genes[0:point] + parents[0].genes[point:n_genes])
-
-        return (child_1, child_2)
-
 class Mutation:
     def random_resetting(individual: Individual):
         """

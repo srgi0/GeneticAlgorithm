@@ -3244,6 +3244,7 @@ MultiLine	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_arraypri
 MultiLine	.venv3.14/lib64/python3.14/site-packages/numpy/_core/tests/test_arrayprint.py	/^        class MultiLine:$/;"	c	member:TestArray2String.test_multiline_repr	file:
 MultiLineLong	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_arrayprint.py	/^        class MultiLineLong:$/;"	c	member:TestArray2String.test_multiline_repr	file:
 MultiLineLong	.venv3.14/lib64/python3.14/site-packages/numpy/_core/tests/test_arrayprint.py	/^        class MultiLineLong:$/;"	c	member:TestArray2String.test_multiline_repr	file:
+Mutation	ga.py	/^class Mutation:$/;"	c
 MyA	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_ufunc.py	/^        class MyA(np.ndarray):$/;"	c	member:TestUfunc.test_structured_equal	file:
 MyA	.venv3.14/lib64/python3.14/site-packages/numpy/_core/tests/test_ufunc.py	/^        class MyA(np.ndarray):$/;"	c	member:TestUfunc.test_structured_equal	file:
 MyAlwaysEqual	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_multiarray.py	/^    class MyAlwaysEqual:$/;"	c	function:test_equal_override	file:
@@ -5441,6 +5442,7 @@ Palette	.venv3.14/lib/python3.14/site-packages/pip/_vendor/rich/palette.py	/^cla
 Palette	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/rich/palette.py	/^class Palette:$/;"	c
 Panel	.venv3.14/lib/python3.14/site-packages/pip/_vendor/rich/panel.py	/^class Panel(JupyterMixin):$/;"	c
 Panel	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/rich/panel.py	/^class Panel(JupyterMixin):$/;"	c
+ParentsSelection	ga.py	/^class ParentsSelection:$/;"	c
 ParseCall	.venv3.14/lib/python3.14/site-packages/numpy/tests/test_warnings.py	/^class ParseCall(ast.NodeVisitor):$/;"	c
 ParseCall	.venv3.14/lib64/python3.14/site-packages/numpy/tests/test_warnings.py	/^class ParseCall(ast.NodeVisitor):$/;"	c
 ParseFloat	.venv3.14/lib/python3.14/site-packages/pip/_vendor/tomli/_types.py	/^ParseFloat = Callable[[str], Any]$/;"	v
@@ -14457,8 +14459,8 @@ __init__	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/urllib3/util/ssl_.
 __init__	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/urllib3/util/ssltransport.py	/^    def __init__($/;"	m	class:SSLTransport
 __init__	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/urllib3/util/timeout.py	/^    def __init__(self, total=None, connect=_Default, read=_Default):$/;"	m	class:Timeout
 __init__	ga.py	/^    def __init__(self, allele: float, name: str = 'default', ranges: tuple = (0,1)):$/;"	m	class:Gene
-__init__	ga.py	/^    def __init__(self, genes: npt.NDArray[Gene]):$/;"	m	class:Individual
-__init__	ga.py	/^    def __init__(self, individuals: npt.NDArray[Individual]):$/;"	m	class:Population
+__init__	ga.py	/^    def __init__(self, genes: list[Gene]):$/;"	m	class:Individual
+__init__	ga.py	/^    def __init__(self, individuals: list[Individual]):$/;"	m	class:Population
 __init__	ga.py	/^    def __init__(self, population: Population):$/;"	m	class:Generation
 __init_subclass__	.venv3.14/lib/python3.14/site-packages/numpy/_typing/_nbit_base.py	/^    def __init_subclass__(cls) -> None:$/;"	m	class:NBitBase	typeref:typename:None
 __init_subclass__	.venv3.14/lib/python3.14/site-packages/numpy/lib/_user_array_impl.py	/^    def __init_subclass__(cls) -> None:$/;"	m	class:container	typeref:typename:None
@@ -28428,8 +28430,10 @@ indices	.venv3.14/lib64/python3.14/site-packages/numpy/_core/numeric.py	/^def in
 indices	.venv3.14/lib64/python3.14/site-packages/numpy/ma/core.py	/^indices = _convert2ma($/;"	v
 indirect	.venv3.14/lib/python3.14/site-packages/numpy/_core/arrayprint.py	/^    def indirect(x):$/;"	f	function:_get_formatdict	file:
 indirect	.venv3.14/lib64/python3.14/site-packages/numpy/_core/arrayprint.py	/^    def indirect(x):$/;"	f	function:_get_formatdict	file:
-individual_1	test.py	/^individual_1 = Individual(Gene(np.array([0,2,4,6,8])))$/;"	v
-individual_2	test.py	/^individual_2 = Individual(Gene(np.array([1,3,5,7,9])))$/;"	v
+individual_1	test.py	/^individual_1 = Individual([Gene(0), Gene(1)])$/;"	v
+individual_2	test.py	/^individual_2 = Individual([Gene(2), Gene(3)])$/;"	v
+individual_3	test.py	/^individual_3 = Individual([Gene(5), Gene(7)])$/;"	v
+individual_4	test.py	/^individual_4 = Individual([Gene(7), Gene(9)])$/;"	v
 inf	.venv3.14/lib/python3.14/site-packages/numpy/_core/numeric.py	/^inf = PINF$/;"	v
 inf	.venv3.14/lib64/python3.14/site-packages/numpy/_core/numeric.py	/^inf = PINF$/;"	v
 info	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_array_api_info.py	/^info = np.__array_namespace_info__()$/;"	v
@@ -31300,6 +31304,7 @@ my_int16	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_scalarinh
 my_int16	.venv3.14/lib64/python3.14/site-packages/numpy/_core/tests/test_scalarinherit.py	/^        class my_int16(np.int16):$/;"	c	member:TestInherit.test_int_repr	file:
 my_real_array	.venv3.14/lib/python3.14/site-packages/numpy/f2py/tests/src/crackfortran/data_stmts.f90	/^  real(kind=8), dimension(3) :: my_real_array /;"	v	module:cmplxdat
 my_real_array	.venv3.14/lib64/python3.14/site-packages/numpy/f2py/tests/src/crackfortran/data_stmts.f90	/^  real(kind=8), dimension(3) :: my_real_array /;"	v	module:cmplxdat
+my_roulette_wheel	ga.py	/^    def my_roulette_wheel(population: Population, n_parents_matching: int):$/;"	m	class:ParentsSelection
 myarray	.venv3.14/lib/python3.14/site-packages/numpy/lib/tests/test_shape_base.py	/^        class myarray(np.ndarray):$/;"	c	member:TestKron.test_return_type	file:
 myarray	.venv3.14/lib64/python3.14/site-packages/numpy/lib/tests/test_shape_base.py	/^        class myarray(np.ndarray):$/;"	c	member:TestKron.test_return_type	file:
 myeval	.venv3.14/lib/python3.14/site-packages/numpy/f2py/crackfortran.py	/^def myeval(e, g=None, l=None):$/;"	f
@@ -32303,7 +32308,6 @@ np	.venv3.14/lib64/python3.14/site-packages/numpy/typing/tests/data/pass/ufuncs.
 np	.venv3.14/lib64/python3.14/site-packages/numpy/typing/tests/test_isfile.py	/^import numpy as np$/;"	I	nameref:module:numpy
 np	.venv3.14/lib64/python3.14/site-packages/numpy/typing/tests/test_runtime.py	/^import numpy as np$/;"	I	nameref:module:numpy
 np	ga.py	/^import numpy as np$/;"	I	nameref:module:numpy
-np	test.py	/^import numpy as np$/;"	I	nameref:module:numpy
 np_broadcast	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_multithreading.py	/^def np_broadcast(arrs):$/;"	f
 np_broadcast	.venv3.14/lib64/python3.14/site-packages/numpy/_core/tests/test_multithreading.py	/^def np_broadcast(arrs):$/;"	f
 np_comp	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_umath.py	/^            np_comp = lambda x, y: np_comp_func(y, x)$/;"	f	member:TestComparisons.test_unsigned_signed_direct_comparison	file:
@@ -32332,7 +32336,6 @@ npt	.venv3.14/lib64/python3.14/site-packages/numpy/typing/tests/data/pass/ndarra
 npt	.venv3.14/lib64/python3.14/site-packages/numpy/typing/tests/data/pass/recfunctions.py	/^import numpy.typing as npt$/;"	I	nameref:module:numpy.typing
 npt	.venv3.14/lib64/python3.14/site-packages/numpy/typing/tests/data/pass/simple.py	/^import numpy.typing as npt$/;"	I	nameref:module:numpy.typing
 npt	.venv3.14/lib64/python3.14/site-packages/numpy/typing/tests/test_runtime.py	/^import numpy.typing as npt$/;"	I	nameref:module:numpy.typing
-npt	ga.py	/^import numpy.typing as npt$/;"	I	nameref:module:numpy.typing
 npy_PyErr_ChainExceptions	.venv3.14/lib/python3.14/site-packages/numpy/_core/include/numpy/npy_3kcompat.h	/^npy_PyErr_ChainExceptions(PyObject *exc, PyObject *val, PyObject *tb)$/;"	f	typeref:typename:void
 npy_PyErr_ChainExceptions	.venv3.14/lib64/python3.14/site-packages/numpy/_core/include/numpy/npy_3kcompat.h	/^npy_PyErr_ChainExceptions(PyObject *exc, PyObject *val, PyObject *tb)$/;"	f	typeref:typename:void
 npy_PyErr_ChainExceptionsCause	.venv3.14/lib/python3.14/site-packages/numpy/_core/include/numpy/npy_3kcompat.h	/^npy_PyErr_ChainExceptionsCause(PyObject *exc, PyObject *val, PyObject *tb)$/;"	f	typeref:typename:void
@@ -33867,6 +33870,7 @@ popitem	.venv3.14/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py	/^ 
 popitem	.venv3.14/lib/python3.14/site-packages/pip/_vendor/distlib/compat.py	/^        def popitem(self, last=True):$/;"	m	class:OrderedDict
 popitem	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/distlib/compat.py	/^        def popitem(self):$/;"	m	class:ChainMap
 popitem	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/distlib/compat.py	/^        def popitem(self, last=True):$/;"	m	class:OrderedDict
+population	test.py	/^population = Population([individual_1, individual_2, individual_3, individual_4])$/;"	v
 port_by_scheme	.venv3.14/lib/python3.14/site-packages/pip/_vendor/urllib3/connection.py	/^port_by_scheme = {"http": 80, "https": 443}$/;"	v
 port_by_scheme	.venv3.14/lib64/python3.14/site-packages/pip/_vendor/urllib3/connection.py	/^port_by_scheme = {"http": 80, "https": 443}$/;"	v
 position_cursor	.venv3.14/lib/python3.14/site-packages/pip/_vendor/rich/live_render.py	/^    def position_cursor(self) -> Control:$/;"	m	class:LiveRender	typeref:typename:Control
@@ -34389,6 +34393,7 @@ random_ints	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_multia
 random_ints	.venv3.14/lib64/python3.14/site-packages/numpy/_core/tests/test_multiarray.py	/^        def random_ints():$/;"	f	member:TestMatmul.test_matmul_object	file:
 random_raw	.venv3.14/lib/python3.14/site-packages/numpy/random/_common.pxd	/^cdef object random_raw(bitgen_t *bitgen, object lock, object size, object output)$/;"	f
 random_raw	.venv3.14/lib64/python3.14/site-packages/numpy/random/_common.pxd	/^cdef object random_raw(bitgen_t *bitgen, object lock, object size, object output)$/;"	f
+random_resetting	ga.py	/^    def random_resetting(individual: Individual):$/;"	m	class:Mutation
 random_slice	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_mem_overlap.py	/^    def random_slice(n, step):$/;"	f	function:iter_random_view_pairs	file:
 random_slice	.venv3.14/lib/python3.14/site-packages/numpy/_core/tests/test_mem_overlap.py	/^    def random_slice(n, step):$/;"	f	function:test_internal_overlap_slices	file:
 random_slice	.venv3.14/lib64/python3.14/site-packages/numpy/_core/tests/test_mem_overlap.py	/^    def random_slice(n, step):$/;"	f	function:iter_random_view_pairs	file:

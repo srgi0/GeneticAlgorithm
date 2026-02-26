@@ -1,5 +1,5 @@
-from ga import Individual, CrossOver, Gene, Population
-import ParentsSelection
+from ga import Individual, Gene, Population
+import ParentsSelection, CrossOver
 
 individual_1 = Individual([Gene(0), Gene(1)])
 individual_2 = Individual([Gene(2), Gene(3)])

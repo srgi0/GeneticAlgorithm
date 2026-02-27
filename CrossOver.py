@@ -1,6 +1,6 @@
 import random
 
-from ga import Individual
+from GAElements import Individual
 
 def single_point(parents: tuple[Individual, Individual]) -> tuple[Individual, Individual]:
     n_genes = parents[0].n_genes

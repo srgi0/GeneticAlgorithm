@@ -1,4 +1,5 @@
-from ga import GA, Gene, Individual
+from GAElements import Gene
+from ga import GA
 
 if __name__ == "__main__":
     def fitness_function(genes: list[Gene]):

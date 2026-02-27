@@ -47,16 +47,22 @@ class Population:
 
 
 class GA:
-    def __init__(self, n_individuals: int, genes: list[Gene], n_generations: int):
+    def __init__(self, n_individuals: int, genes_model: list[Gene], n_generations: int):
         self.n_individuals = n_individuals
-        self.genes = genes
+        self.genes_model = genes_model
         self.n_generations = n_generations
         self.actual_population = self.generate_initial_population()
     
     def generate_initial_population(self):
         population_individuals = []
         for i in range(self.n_individuals):
-            population_individuals.append(Individual(self.genes)) 
+            individual_genes = []
+            for g in range(len(self.genes_model)):
+                individual_genes.append(Gene(
+                    name=self.genes_model[g].name,
+                    ranges=(self.genes_model[g].ranges[0],self.genes_model[g].ranges[1])
+                ))
+            population_individuals.append(Individual(individual_genes)) 
         
         return Population(population_individuals)
     

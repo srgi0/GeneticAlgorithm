@@ -43,7 +43,7 @@ class Population:
         print('Individuals:')
         for idx,individual in enumerate(self.individuals):
             print(f'\tIndividual[{idx}]:')
-            print(f'\t\t'); individual.print()
+            print(f'\t\t', end=''); individual.print()
 
 
 class GA:

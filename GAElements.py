@@ -9,7 +9,7 @@ class Gene:
         self.ranges=ranges
 
     def print(self):
-        print('Printings gene details...')
+        print('Printing gene details...')
         print(f"Name: {self.name} | Allele: {self.allele} | Ranges: {self.ranges}")
 
 class Individual:
@@ -52,4 +52,5 @@ class Population:
         print('Individuals:')
         for idx,individual in enumerate(self.individuals):
             print(f'\tIndividual[{idx}]:')
+            print(f'\t\t', end=''); individual.print()
 

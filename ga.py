@@ -20,10 +20,14 @@ class Individual:
         self.relative_score = 0
 
     def print(self):
+        print(f'Score: {self.score}')
         print(f"Genes:")
         for gene in self.genes:
             print(f"\t", end='')
             gene.print()
+
+    def evaluate_score(self, fitness_function: Callable):
+        self.score = fitness_function(self.genes)
               
 class Population:
     def __init__(self, individuals: list[Individual]):
@@ -39,6 +43,10 @@ class Population:
             # as the best individual is just for viewing, it doesnt needs to be changed, and its better do not change it, because it will change the value in the self.individuals list.
             return best_individual
 
+    def evaluate_population_individuals(self, fitness_function: Callable):
+        for individual in self.individuals:
+            individual.evaluate_score(fitness_function)
+
     def print(self):
         print('Individuals:')
         for idx,individual in enumerate(self.individuals):
@@ -47,11 +55,12 @@ class Population:
 
 
 class GA:
-    def __init__(self, n_individuals: int, genes_model: list[Gene], n_generations: int):
+    def __init__(self, n_individuals: int, genes_model: list[Gene], n_generations: int, fitness_function: Callable):
         self.n_individuals = n_individuals
         self.genes_model = genes_model
         self.n_generations = n_generations
         self.actual_population = self.generate_initial_population()
+        self.fitness_function = fitness_function
     
     def generate_initial_population(self):
         population_individuals = []
@@ -65,8 +74,12 @@ class GA:
             population_individuals.append(Individual(individual_genes)) 
         
         return Population(population_individuals)
-    
-    def print(self):
+   
+    def run(self):
+        # evaluate actual population
+        self.actual_population.evaluate_population_individuals(self.fitness_function)
+ 
+    def print_actual_population(self):
         self.actual_population.print()
             
              

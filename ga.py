@@ -11,6 +11,7 @@ class GA:
         self.n_parents_matching = n_parents_matching
         self.generations = []
         self.actual_generation = None
+        self.best_solution = None
     
     def generate_initial_generation(self):
         print('Generating initial generation...')
@@ -69,9 +70,11 @@ class GA:
 
     def set_best_solution(self):
         print('Getting best solution...')
-        best_score = 0
-        for best_score_idx, generation in enumerate(self.generations):
+        best_score = float('-inf')
+        best_score_idx = -1 
+        for score_idx, generation in enumerate(self.generations):
             if generation.solution.score > best_score: 
                 best_score = generation.solution.score
+                best_score_idx = score_idx
         self.best_solution = self.generations[best_score_idx].solution
         

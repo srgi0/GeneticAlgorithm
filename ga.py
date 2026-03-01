@@ -1,6 +1,6 @@
 from GAElements import Gene, Individual, Population, Generation
 import ParentsSelection, CrossOver, Mutation
-import random
+import numpy as np
 
 class GA:
     def __init__(self, n_individuals: int, genes_model: list[Gene], n_generations: int, fitness_function: Callable, n_parents_matching: int):
@@ -9,30 +9,37 @@ class GA:
         self.n_generations = n_generations
         self.fitness_function = fitness_function
         self.n_parents_matching = n_parents_matching
-        self.actual_population = self.generate_initial_population()
-        self.actual_generation = Generation(self.actual_population)
-        self.generations = [] 
+        self.generations = []
+        self.actual_generation = None
     
-    def generate_initial_population(self):
-        print('Generating initial population...')
+    def generate_initial_generation(self):
+        print('Generating initial generation...')
+        rng = np.random.default_rng()
         population_individuals = []
         for i in range(self.n_individuals):
             individual_genes = []
             for g in range(len(self.genes_model)):
                 individual_genes.append(Gene(
                     name=self.genes_model[g].name,
-                    ranges=(self.genes_model[g].ranges[0],self.genes_model[g].ranges[1])
-                ))
+                    ranges=(self.genes_model[g].ranges[0], self.genes_model[g].ranges[1]),
+                    allele=rng.uniform(self.genes_model[g].ranges[0], self.genes_model[g].ranges[1])
+                    )
+                )
             population_individuals.append(Individual(individual_genes)) 
        
-        initial_population = Population(population_individuals)
-        initial_population.evaluate_population_individuals(self.fitness_function)
+        self.generations.append(Generation(Population(population_individuals)))
+        self.actual_generation = self.generations[0]
+        self.actual_generation.population.evaluate_population_individuals(self.fitness_function)
+        self.actual_generation.get_solution(n_solutions=1)
+        
+
  
-        return initial_population 
-   
     def run(self):
         print('Running GA...')
-        generation_number = 0
+        self.generate_initial_generation()
+        print(f'Initial Generation') 
+        self.actual_generation.print()
+        generation_number = 1
         while generation_number < self.n_generations:
             print(f'Generation {generation_number}') 
             
@@ -40,6 +47,7 @@ class GA:
             parents_matching = ParentsSelection.my_roulette_wheel(self.actual_generation.population, self.n_parents_matching)
             # organazing parents two in two
             new_population_individuals: list[Individual] = []
+            # doing reproduction 2 in 2
             for i in range(0, self.n_parents_matching, 2):
                 parent_1 = parents_matching[i]
                 parent_2 = parents_matching[i+1]

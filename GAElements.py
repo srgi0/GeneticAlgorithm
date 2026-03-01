@@ -2,10 +2,7 @@ import numpy as np
 
 class Gene:
     def __init__(self, allele: float = None, name: str = 'default', ranges: tuple = (0,1)):
-        rng = np.random.default_rng()
-        self.allele = rng.uniform(ranges[0], ranges[1])
-        if allele != None:
-            self.allele = allele
+        self.allele = allele
         self.name=name
         self.ranges=ranges
 
@@ -49,7 +46,7 @@ class Population:
 class Generation:
     def __init__(self, population: Population):
         self.population = population
-        self.solution = None
+        self.solution: Individual = None
 
     def get_solution(self, n_solutions: int = 1):
         if n_solutions == 1:

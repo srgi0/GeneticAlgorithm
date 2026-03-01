@@ -8,6 +8,7 @@ def random_resetting(individual: Individual):
         """
         # Range: The function returns a value N such a\leq N\leq B  that.
         gene_idx = random.randint(0, individual.n_genes - 1)
-        gene = individual.genes[gene_idx] 
-        individual.genes[gene_idx].allele = random.uniform(gene.ranges[0], gene.ranges[1])
+        gene = individual.genes[gene_idx]
+        rng = random.SystemRandom() 
+        individual.genes[gene_idx].allele = rng.uniform(gene.ranges[0], gene.ranges[1])
 

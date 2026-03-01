@@ -31,8 +31,6 @@ class GA:
         self.actual_generation = self.generations[0]
         self.actual_generation.population.evaluate_population_individuals(self.fitness_function)
         self.actual_generation.get_solution(n_solutions=1)
-        
-
  
     def run(self):
         print('Running GA...')
@@ -68,4 +66,12 @@ class GA:
 
             self.generations.append(self.actual_generation)
             generation_number += 1
- 
+
+    def set_best_solution(self):
+        print('Getting best solution...')
+        best_score = 0
+        for best_score_idx, generation in enumerate(self.generations):
+            if generation.solution.score > best_score: 
+                best_score = generation.solution.score
+        self.best_solution = self.generations[best_score_idx].solution
+        

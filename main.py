@@ -10,8 +10,8 @@ if __name__ == "__main__":
         return np.e**(-(genes[0].allele**2.0 + genes[1].allele**2.0 + 1e-5))
 
     genetic_algorithm = GA(
-        n_individuals=6,
-        n_generations=10,
+        n_individuals=248,
+        n_generations=1000,
         genes_model=[
             Gene(name='x', ranges=(-5, 5)),
             Gene(name='y', ranges=(-5, 5))
@@ -20,6 +20,9 @@ if __name__ == "__main__":
         n_parents_matching = 6
     )
     genetic_algorithm.run()
+    genetic_algorithm.set_best_solution()
+    print(f'Best Solution:')
+    genetic_algorithm.best_solution.print()
 
 # ----------------------- EXTRA -------------------------------------------
 
@@ -36,9 +39,7 @@ if __name__ == "__main__":
         # plotting graph of solutions score along generations
         solutions_score.append(generation.solution.score)
 
-    print(gene_1_alleles)
     x = np.array(gene_1_alleles)
-    print(x)
     y = np.array(gene_2_alleles)
     g = np.array(generations_numbers)
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 4))
@@ -52,7 +53,7 @@ if __name__ == "__main__":
 
     
     # plotting graph of solutions score along generations
-    s = np.array(gene_1_alleles)
+    s = np.array(solutions_score)
     ax2.plot(g, s, label='Score', color='black')
     ax2.legend()
     ax2.grid()

@@ -4,14 +4,14 @@ import numpy as np
 
 if __name__ == "__main__":
     def fitness_function(genes: list[Gene]):
-        return np.e**(-(genes[0].allele**2.0 + genes[1].allele**2.0 + 1e-5))
+        return np.exp(-(-np.cos(genes[0].allele) * np.cos(genes[1].allele) * np.exp(-((genes[0].allele - np.pi)**2 + (genes[1].allele - np.pi)**2))))
 
     genetic_algorithm = GA(
         n_individuals=248,
-        n_generations=1000,
+        n_generations=10000,
         genes_model=[
-            Gene(name='x', ranges=(-5, 5)),
-            Gene(name='y', ranges=(-5, 5))
+            Gene(name='x', ranges=(-10, 10)),
+            Gene(name='y', ranges=(-10, 10))
         ],
         fitness_function = fitness_function,
         n_parents_matching = 6

@@ -1,6 +1,7 @@
 from GAElements import Gene, Individual, Population, Generation
 import ParentsSelection, CrossOver, Mutation
 import numpy as np
+from matplotlib import pyplot as plt
 
 class GA:
     def __init__(self, n_individuals: int, genes_model: list[Gene], n_generations: int, fitness_function: Callable, n_parents_matching: int):
@@ -77,4 +78,39 @@ class GA:
                 best_score = generation.solution.score
                 best_score_idx = score_idx
         self.best_solution = self.generations[best_score_idx].solution
+    
+    def plot_alleles_and_score_graphs(self):
+        # plotting graph of x and y values along generations history
+        gene_1_alleles = []
+        gene_2_alleles = []
+        generations_numbers = []
+        # plotting graph of solutions score along generations
+        solutions_score = []
+        for g, generation in enumerate(self.generations):
+            gene_1_alleles.append(generation.solution.genes[0].allele)
+            gene_2_alleles.append(generation.solution.genes[1].allele)
+            generations_numbers.append(g)
+            # plotting graph of solutions score along generations
+            solutions_score.append(generation.solution.score)
+
+        x = np.array(gene_1_alleles)
+        y = np.array(gene_2_alleles)
+        g = np.array(generations_numbers)
+        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 4))
+        ax1.plot(g, x, label='Gene 1 (x)', color='blue')
+        ax1.plot(g, y, label='Gene 2 (y)', color='green')
+        ax1.legend()
+        ax1.grid()
+        ax1.set_title('Genes allele graphs along generations')
+        ax1.set_xlabel('Generations')
+        ax1.set_ylabel('Allele')
         
+        # plotting graph of solutions score along generations
+        s = np.array(solutions_score)
+        ax2.plot(g, s, label='Score', color='black')
+        ax2.legend()
+        ax2.grid()
+        ax2.set_title('Score from solution of generations')
+        ax2.set_xlabel('Generations')
+        ax2.set_ylabel('Score')
+        plt.show()
